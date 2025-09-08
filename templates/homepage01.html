@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SkinVision Template</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background-color: #0c2835;
+      padding: 20px 30px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #00bfff;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 50px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+    }
+
+    .contact-info span {
+      margin: 0 5px;
+      font-size: 14px;
+    }
+
+    .contact-info button {
+      background-color: #00bfff;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+   .hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 30px;
+background: url('/static/images/digital-health-platform-lead.webp') center center/cover no-repeat;
+  color: white;
+  text-align: center;
+  height: 100vh;
+  position: relative;
+  animation: floatBackground 20s ease-in-out infinite;
+}
+
+@keyframes floatBackground {
+  0% {
+    background-position: center center;
+    transform: scale(1);
+  }
+  50% {
+    background-position: center top;
+    transform: scale(1.02);
+  }
+  100% {
+    background-position: center center;
+    transform: scale(1);
+  }
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 43, 70, 0.6); /* overlay */
+  z-index: 0;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.hero span {
+  color: #00bfff;
+}
+
+.hero p {
+  font-size: 16px;
+  margin-bottom: 30px;
+  max-width: 700px;
+}
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .buttons button {
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    .btn-primary {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .btn-secondary {
+      background-color: #333;
+      color: white;
+    }
+
+    .info-section {
+      padding: 50px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      background-color: #f8f9fa;
+    }
+
+    .info-card {
+      background-color: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .info-card .icon {
+      font-size: 28px;
+      color: #007bff;
+      margin-bottom: 10px;
+    }
+
+    .info-card h3 {
+      margin-bottom: 10px;
+      color: #003366;
+    }
+
+    .info-card p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .info-card a {
+      color: #007bff;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+   .feature-section {
+  padding: 60px 20px;
+  background-color: #fff;
+  text-align: center;
+}
+
+.feature-title {
+  font-size: 32px;
+  color: #003366;
+  margin-bottom: 40px;
+}
+
+.feature-grid {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  flex: 1 1 calc(33.333% - 30px); /* 1:1:1 ratio with spacing */
+  background-color: #f0f4f8;
+  padding: 30px 20px;
+  border-radius: 10px;
+  text-align: left;
+  transition: transform 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
+
+.feature-icon {
+  font-size: 28px;
+  color: #007bff;
+  margin-bottom: 10px;
+}
+
+.feature-card h4 {
+  margin-bottom: 10px;
+  color: #003366;
+}
+
+.feature-card p {
+  color: #444;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Responsive behavior */
+@media (max-width: 900px) {
+  .feature-card {
+    flex: 1 1 100%;
+  }
+}
+
+
+    footer {
+      background-color: #003b56;
+      color: white;
+      padding: 40px 20px;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .footer-content .left,
+    .footer-content .right {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .footer-content p {
+      margin: 6px 0;
+      line-height: 1.5;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px solid #1a5b75;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 60px 20px;
+        height: auto;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SkinVision</div>
+  <nav>
+    <ul>
+      <li><a href="{{ url_for('doctor') }}">Doctor</a></li>
+      <li><a href="{{ url_for('services') }}">Services</a></li>
+      <li><a href="{{ url_for('feedback') }}">Feedback</a></li>
+    </ul>
+  </nav>
+  <div class="contact-info">
+    <span>📞 +123456789</span> |
+    <span>📧 skinvision@care.com</span>
+    <a href="{{ url_for('register') }}">
+      <button>Try SkinVision</button>
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>We Provide <span>Medical</span> Services That You Can <span>Trust!</span></h1>
+    <p>Skin cancer is the abnormal growth of skin cells, often caused by harmful ultraviolet (UV) radiation from the sun or tanning beds. Early detection and treatment are crucial.</p>
+    <div class="buttons">
+      <button class="btn-primary" onclick="window.location.href='{{ url_for('get_appointment') }}'">Get Appointment</button>
+
+      {% if not session.get('email') %}
+      <a href="{{ url_for('login') }}">
+        <button class="btn-secondary" style="margin-left: 10px;">🔒 Login to View Reports</button>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+
+
+
+    </div>
+  </div>
+</section>
+
+<section class="info-section">
+<div class="info-card">
+  <div class="icon">🩺</div>
+  <h3>Symptom Checker</h3>
+  <p>Find out what could be causing your symptoms and when to seek care.</p>
+  <a href="{{ url_for('checker') }}">Check symptoms →</a>
+</div>
+
+  <div class="info-card">
+  <div class="icon">⚗️</div>
+  <h3>Clinical Trials</h3>
+  <p>Search for ongoing skin cancer clinical trials near you or globally. Get information on eligibility, locations, and treatment types.</p>
+ <a href="{{ url_for('trails') }}">Go to Clinical Trials →</a>
+
+</div>
+
+ <div class="info-card">
+  <div class="icon">👥</div>
+  <h3>Connect to Support Groups</h3>
+  <p>Join our caring online communities to share experiences, get advice, and support others affected by skin conditions or cancer.</p>
+  <a href="{{ url_for('support') }}">Join a support group →</a>
+</div>
+
+</section>
+
+<section class="feature-section">
+  <h2 class="feature-title">Explore Skin Health Topics</h2>
+
+  <div class="feature-grid">
+    
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h4>Risk Assessment Tools</h4>
+      <p>Let users explore lifestyle or hereditary factors that may increase risk.</p>
+      <a href="{{ url_for('risk') }}">Take Assessment →</a>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🌞</div>
+      <h4>Sun Protection</h4>
+      <p>Understand the importance of sunblock, clothing, and UV awareness for skin safety.</p>
+      <a href="{{ url_for('sun_treatment') }}">Learn More →</a>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📋</div>
+      <h4>Treatment Options</h4>
+      <p>Explore various methods from surgical removal to radiation and immunotherapy.</p>
+      <a href="{{ url_for('treatment') }}">Explore →</a>
+    </div>
+
+  </div>
+</section>
+
+</a>
+
+  </div>
+</section>
+
+<footer style="background-color: #003b56; color: white; padding: 40px 20px;">
+  <div class="footer-content" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; max-width: 1000px; margin: auto;">
+    
+    <!-- Contact Information -->
+    <div class="left" style="flex: 1; min-width: 300px;">
+      <h3 style="color: #00bfff;">Mailing Address</h3>
+      <p>SkinVision Inc<br>123 Health Blvd, MedCity</p>
+      <p>📞 Phone: <a href="tel:+1234567890" style="color: #ffffff;">123-456-7890</a></p>
+      <p>📧 Email: <a href="mailto:contact@skinvision.com" style="color: #ffffff;">contact@skinvision.com</a></p>
+    </div>
+
+    <!-- Subscription Section -->
+    <div class="right" style="flex: 1; min-width: 300px;">
+      <h3 style="color: #00bfff;">Subscribe to Our Newsletter</h3>
+      <p>Get the latest updates on skin health and AI diagnostics.</p>
+      <h2>Subscribe to our newsletter</h2>
+<a href="{{ url_for('subscribe') }}" style="color: white; text-decoration: underline;">Join Our Mailing List!</a>
+
+
+    </div>
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom" style="text-align: center; margin-top: 20px; padding-top: 10px; border-top: 1px solid #1a5b75; font-size: 14px;">
+    <p>© 2025 SkinVision. All Rights Reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Upload | SkinVision</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f8ff;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h2 {
+      color: #0d47a1;
+      margin-bottom: 20px;
+    }
+
+    input[type="file"] {
+      margin-top: 20px;
+    }
+
+    button {
+      margin-top: 20px;
+      background: #1976d2;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #125ea5;
+    }
+
+    #preview {
+      margin-top: 20px;
+      max-width: 100%;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .result {
+      margin-top: 30px;
+      padding: 20px;
+      background: #e3f2fd;
+      border-left: 6px solid #2196f3;
+      text-align: left;
+      border-radius: 6px;
+    }
+
+    .result strong {
+      color: #0d47a1;
+      font-size: 18px;
+    }
+
+    .report-link {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 15px;
+      background: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    .report-link:hover {
+      background: #005bb5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Upload Your Skin Image</h2>
+    <form method="POST" action="/upload" enctype="multipart/form-data">
+      <input type="file" name="image" accept="image/*" onchange="previewImage(event)" required><br>
+      <img id="preview" alt="Image Preview"><br>
+      <button type="submit">Analyze</button>
+    </form>
+    {% if result %}
+      <div class="result">
+        <strong>Prediction Report:</strong><br><br>
+        <span>{{ result|safe }}</span><br><br>
+        <a href="/report" class="report-link">📄 View All Reports</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <script>
+    function previewImage(event) {
+      const preview = document.getElementById('preview');
+      const file = event.target.files[0];
+      if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = 'block';
+      } else {
+        preview.style.display = 'none';
+      }
+    }
+  </script>
+
+</body>
+</html>

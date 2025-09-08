@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Form</title>
+</head>
+<body style="font-family: Arial, sans-serif; background: linear-gradient(to right, #74ebd5, #acb6e5); margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; height: 100vh;">
+
+    <div style="background: white; padding: 50px; width: 50%; max-width: 500px; box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.2); border-radius: 15px; text-align: center;">
+        <h2 style="color: #333; margin-bottom: 10px;">🌟 Give Your Feedback</h2>
+        <p style="color: #666; font-size: 14px;">We value your feedback! Please rate your experience and share your thoughts.</p>
+
+        <form id="feedbackForm" style="display: flex; flex-direction: column; gap: 12px;">
+            <input type="text" id="name" placeholder="Your Name" required style="padding: 12px; border: 1px solid #ccc; border-radius: 8px; width: 100%; outline: none; font-size: 14px;">
+            
+            <input type="email" id="email" placeholder="Your Email" required style="padding: 12px; border: 1px solid #ccc; border-radius: 8px; width: 100%; outline: none; font-size: 14px;">
+            
+            <p style="margin: 5px 0;">Rate Us:</p>
+            <div class="rating" style="display: flex; justify-content: center; gap: 5px;">
+                <span class="star" data-value="5" style="font-size: 30px; cursor: pointer; color: #ccc;">★</span>
+                <span class="star" data-value="4" style="font-size: 30px; cursor: pointer; color: #ccc;">★</span>
+                <span class="star" data-value="3" style="font-size: 30px; cursor: pointer; color: #ccc;">★</span>
+                <span class="star" data-value="2" style="font-size: 30px; cursor: pointer; color: #ccc;">★</span>
+                <span class="star" data-value="1" style="font-size: 30px; cursor: pointer; color: #ccc;">★</span>
+            </div>
+            <input type="hidden" id="ratingValue" value="0">
+
+            <textarea id="feedback" placeholder="Write your feedback here..." rows="4" required style="padding: 12px; border: 1px solid #ccc; border-radius: 8px; width: 100%; outline: none; font-size: 14px;"></textarea>
+
+            <button type="submit" style="background: #ff4d6d; color: white; padding: 12px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; transition: 0.3s;">Submit</button>
+        </form>
+
+        <h3 style="margin-top: 20px; color: #333;">Recent Feedback</h3>
+        <div id="feedbackContainer"></div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const stars = document.querySelectorAll(".star");
+            const ratingValue = document.getElementById("ratingValue");
+            const form = document.getElementById("feedbackForm");
+            const feedbackContainer = document.getElementById("feedbackContainer");
+
+            stars.forEach(star => {
+                star.addEventListener("click", () => {
+                    ratingValue.value = star.getAttribute("data-value");
+                    stars.forEach(s => s.style.color = "#ccc");
+                    for (let i = 0; i < star.getAttribute("data-value"); i++) {
+                        stars[i].style.color = "gold";
+                    }
+                });
+            });
+
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById("name").value;
+                const email = document.getElementById("email").value;
+                const rating = ratingValue.value;
+                const feedbackText = document.getElementById("feedback").value;
+
+                if (name && email && rating > 0 && feedbackText) {
+                    const feedbackCard = document.createElement("div");
+                    feedbackCard.style.background = "#fff";
+                    feedbackCard.style.padding = "15px";
+                    feedbackCard.style.borderRadius = "10px";
+                    feedbackCard.style.marginTop = "10px";
+                    feedbackCard.style.animation = "fadeIn 0.5s ease-in-out";
+                    feedbackCard.style.boxShadow = "0px 3px 10px rgba(0,0,0,0.1)";
+                    feedbackCard.innerHTML = `<h4 style="margin-bottom: 5px;">${name} (${rating}★)</h4><p style="color: #555;">${feedbackText}</p>`;
+
+                    feedbackContainer.prepend(feedbackCard);
+                    form.reset();
+                } else {
+                    alert("Please fill all fields and give a rating!");
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

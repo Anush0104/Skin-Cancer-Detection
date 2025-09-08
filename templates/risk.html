@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skin Cancer Risk Assessment</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 700px;
+      margin: 50px auto;
+      background: white;
+      padding: 40px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+    }
+    h1 {
+      text-align: center;
+      color: #003366;
+      margin-bottom: 30px;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .question label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .question input[type="checkbox"] {
+      margin-right: 10px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 20px;
+      display: block;
+      width: 100%;
+    }
+    #result {
+      margin-top: 30px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Skin Cancer Risk Assessment</h1>
+    <form id="risk-form">
+      <div class="question">
+        <label><input type="checkbox" name="risk" value="1"> Have you experienced frequent sunburns in the past?</label>
+      </div>
+      <div class="question">
+        <label><input type="checkbox" name="risk" value="1"> Do you have a family history of skin cancer?</label>
+      </div>
+      <div class="question">
+        <label><input type="checkbox" name="risk" value="1"> Do you notice unusual moles or skin changes?</label>
+      </div>
+      <div class="question">
+        <label><input type="checkbox" name="risk" value="1"> Do you spend long hours in direct sunlight or use tanning beds?</label>
+      </div>
+      <div class="question">
+        <label><input type="checkbox" name="risk" value="1"> Is your skin type fair and prone to burning?</label>
+      </div>
+      <button type="button" onclick="calculateRisk()">Check My Risk</button>
+    </form>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calculateRisk() {
+      const checkboxes = document.querySelectorAll('input[name="risk"]:checked');
+      const score = checkboxes.length;
+      let resultText = "";
+
+      if (score >= 4) {
+        resultText = "⚠️ High Risk: Please consult a dermatologist for further examination.";
+      } else if (score >= 2) {
+        resultText = "🟡 Moderate Risk: Be cautious and consider regular skin checkups.";
+      } else {
+        resultText = "✅ Low Risk: Continue using sun protection and monitor your skin.";
+      }
+
+      document.getElementById("result").textContent = resultText;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Email Signup</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    .signup-container {
+      background: #fff;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 40px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 8px;
+    }
+
+    .signup-container h1 {
+      color: #572b5d;
+      margin-bottom: 20px;
+    }
+
+    .signup-container p {
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .signup-container input[type="text"],
+    .signup-container input[type="email"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+
+    .captcha {
+      background: #eee;
+      padding: 12px;
+      text-align: center;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      font-style: italic;
+      color: #555;
+    }
+
+    .signup-container button {
+      background-color: #f47b20;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .signup-container button:hover {
+      background-color: #e76a0d;
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <h1>Online Email Signup</h1>
+    <p>
+      Sign up here to subscribe to our emails and newsletter via email. We do not share this information with anyone and you always have the option to unsubscribe.
+      We usually send out announcements about new clinical trials, drug shortages or availability, updates on conferences, Information on the Registry and occasional surveys.
+      We also suggest if there is more than one email holder in your household that they all register.
+    </p>
+    <form id="signup-form">
+      <input type="text" name="name" placeholder="Name" required />
+      <input type="email" name="email" placeholder="Email *" required />
+      <div class="captcha">[I'm not a robot CAPTCHA]</div>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</body>
+</html>

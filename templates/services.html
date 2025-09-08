@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>SkinVision - Skin Cancer Detection Service</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    header {
+      background: #ff6f61;
+      color: white;
+      padding: 20px 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 20px;
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 2em;
+      font-weight: 600;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.1em;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #d95d51;
+    }
+
+    .hero {
+      background: #007bff;
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2em;
+      margin-bottom: 30px;
+    }
+
+    .hero button,
+    .cta button {
+      background: #ff6f61;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.1em;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    .hero button:hover,
+    .cta button:hover {
+      background: #d95d51;
+    }
+
+    .services,
+    .info {
+      padding: 60px 20px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .services h2,
+    .info h2 {
+      font-size: 2.2em;
+      margin-bottom: 40px;
+    }
+
+    .service-cards,
+    .info-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .service-card,
+    .info-card {
+      background: #f0f0f0;
+      border-radius: 10px;
+      padding: 20px;
+      width: 260px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover,
+    .info-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .service-icon img {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 15px;
+    }
+
+    .cta {
+      background: #ff6f61;
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    footer p {
+      font-size: 1em;
+    }
+
+    @media (max-width: 768px) {
+      .service-cards,
+      .info-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .service-card,
+      .info-card {
+        width: 90%;
+      }
+
+      .hero h2,
+      .cta h2 {
+        font-size: 2em;
+      }
+
+      .hero p,
+      .cta p {
+        font-size: 1.1em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1>SkinVision</h1>
+     
+  </header>
+
+<section class="hero">
+  <div class="container">
+    <h2>Your First Step Toward Skin Cancer Prevention</h2>
+    <p>We help you detect, learn about, and prevent skin cancer with accurate and personalized information.</p>
+<button onclick="window.location.href='{{ url_for('register') }}'">Start Your Skin Check</button>
+  </div>
+</section>
+
+
+  <section class="services" id="services">
+    <div class="container">
+      <h2>Our Services</h2>
+      <div class="service-cards">
+        <div class="service-card">
+          <div class="service-icon">
+            <img src="https://img.icons8.com/ios-filled/50/000000/sun.png" alt="Sun Protection" />
+          </div>
+          <h3>Sun Protection Tips</h3>
+          <p>Best practices to protect your skin from harmful UV rays.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <img src="https://img.icons8.com/ios-filled/50/000000/camera.png" alt="Image Upload" />
+          </div>
+          <h3>Image Upload</h3>
+          <p>Upload your skin images for AI-powered skin cancer analysis.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <img src="https://img.icons8.com/ios-filled/50/000000/doctor-male.png" alt="Doctor Advice" />
+          </div>
+          <h3>Expert Advice</h3>
+          <p>Recommendations and next steps from medical experts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" id="info">
+    <div class="container">
+      <h2>Types of Skin Cancer</h2>
+      <div class="info-cards">
+        <div class="info-card">
+          <h3>Melanoma</h3>
+          <p><strong>Symptoms:</strong> Changing moles, itching, bleeding.</p>
+          <p><strong>Precautions:</strong> Regular checks, sunscreen use, avoid tanning.</p>
+        </div>
+        <div class="info-card">
+          <h3>Basal Cell Carcinoma</h3>
+          <p><strong>Symptoms:</strong> Pearly bumps, open sores.</p>
+          <p><strong>Precautions:</strong> Sunscreen, clothing protection, avoid midday sun.</p>
+        </div>
+        <div class="info-card">
+          <h3>Squamous Cell Carcinoma</h3>
+          <p><strong>Symptoms:</strong> Red nodules, scaly patches.</p>
+          <p><strong>Precautions:</strong> Limit sun exposure, skin monitoring.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="start">
+    <div class="container">
+      <h2>Start Your Skin Check Now</h2>
+      <p>Detect skin cancer early with our AI-powered tool. Upload your images and get instant results.</p>
+      <button onclick="window.location.href='registration.html'">Upload Image & Begin</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 SkinVision. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

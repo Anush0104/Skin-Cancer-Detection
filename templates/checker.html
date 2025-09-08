@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skin Cancer Symptom Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      padding: 40px;
+    }
+    .container {
+      max-width: 600px;
+      background: #fff;
+      padding: 30px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #003366;
+      margin-bottom: 20px;
+    }
+    .symptom {
+      margin-bottom: 10px;
+    }
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Skin Cancer Symptom Checker</h2>
+    <form id="symptomForm">
+      <div class="symptom"><input type="checkbox" name="symptom" value="itching"> Persistent itching</div>
+      <div class="symptom"><input type="checkbox" name="symptom" value="bleeding"> Bleeding mole or spot</div>
+      <div class="symptom"><input type="checkbox" name="symptom" value="asymmetry"> Asymmetrical mole</div>
+      <div class="symptom"><input type="checkbox" name="symptom" value="border"> Irregular border of mole</div>
+      <div class="symptom"><input type="checkbox" name="symptom" value="color"> Uneven color in mole</div>
+      <div class="symptom"><input type="checkbox" name="symptom" value="diameter"> Mole larger than 6mm</div>
+      <div class="symptom"><input type="checkbox" name="symptom" value="change"> Rapid change in size/color of mole</div>
+      <div class="symptom"><input type="checkbox" name="symptom" value="pain"> Pain or tenderness in skin area</div>
+      <div class="symptom"><input type="checkbox" name="symptom" value="scaling"> Rough/scaly patch that doesn't heal</div>
+      <div class="symptom"><input type="checkbox" name="symptom" value="growth"> New growth or bump on skin</div>
+
+      <button type="button" onclick="checkSymptoms()">Check Result</button>
+    </form>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function checkSymptoms() {
+      const symptoms = document.querySelectorAll('input[name="symptom"]:checked');
+      const count = symptoms.length;
+      let message = "";
+
+      if (count >= 5) {
+        message = "You are likely to have skin cancer. Please consult a doctor immediately.";
+      } else if (count >= 3) {
+        message = "You may have symptoms, please consult a doctor.";
+      } else {
+        message = "Unlikely to have skin cancer.";
+      }
+
+      document.getElementById("result").innerText = message;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 14px; }
+        h2 { color: #004080; }
+        .section { margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <h2>SkinVision Report</h2>
+    <div class="section"><strong>Name:</strong> {{ report.name }}</div>
+    <div class="section"><strong>Email:</strong> {{ report.email }}</div>
+    <div class="section"><strong>Age:</strong> {{ report.age }}</div>
+    <div class="section"><strong>DOB:</strong> {{ report.dob }}</div>
+    <div class="section"><strong>Visit Day:</strong> {{ report.day }}</div>
+    <div class="section"><strong>Prediction:</strong> {{ report.cancer_type }} ({{ report.confidence }})</div>
+    <div class="section"><strong>Doctor:</strong> {{ report.doctor }}</div>
+    <div class="section"><strong>Medication:</strong> {{ report.medication }}</div>
+    <div class="section"><strong>Precautions:</strong> {{ report.precautions }}</div>
+    <div class="section"><strong>Generated On:</strong> {{ report.timestamp }}</div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Reports | SkinVision</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #e3f2fd;
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #0d47a1;
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    th, td {
+      padding: 14px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    th {
+      background-color: #1976d2;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tr:hover {
+      background-color: #e3f2fd;
+    }
+
+    img.report-img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .back-btn {
+      margin-top: 30px;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      color: #1976d2;
+      font-weight: bold;
+    }
+
+    .pdf-link {
+      background: #1976d2;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .pdf-link:hover {
+      background: #125ea5;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Your Prediction Reports</h2>
+
+  {% if reports %}
+    <table>
+      <tr>
+        <th>Date</th>
+        <th>Type</th>
+        <th>Doctor</th>
+        <th>Medication</th>
+        <th>Precautions</th>
+        <th>PDF</th>
+      </tr>
+      {% for report in reports %}
+      <tr>
+        <td>{{ report.timestamp }}</td>
+        <td>{{ report.cancer_type }}</td>
+        <td>{{ report.doctor }}</td>
+        <td>{{ report.medication }}</td>
+        <td>{{ report.precautions }}</td>
+        <td>
+          <a class="pdf-link" href="/download-report/{{ report._id }}">📄 Download</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p style="text-align:center;">No reports found.</p>
+  {% endif %}
+
+  <a href="/upload" class="back-btn">← Back to Upload</a>
+
+</body>
+</html>
