@@ -215,14 +215,14 @@
 <body>
   <div class="container">
     <h2>Upload Your Skin Image</h2>
-    <form method="POST" action="/upload" enctype="multipart/form-data">
+    <form id="uploadForm" method="POST" action="/upload" enctype="multipart/form-data">
       <label for="fileInput" class="upload-area">
         <div class="upload-icon">📸</div>
         <div class="upload-text">Click to upload or drag and drop</div>
         <input type="file" id="fileInput" name="image" accept="image/*" onchange="previewImage(event)" required>
       </label>
       <img id="preview" alt="Image Preview">
-      <button type="submit">Analyze</button>
+      <button id="analyzeBtn" type="button">Analyze</button>
     </form>
     {% if result %}
       <div class="result">
@@ -234,6 +234,7 @@
   </div>
 
   <script>
+    const uploadForm = document.getElementById('uploadForm');
     function previewImage(event) {
       const preview = document.getElementById('preview');
       const file = event.target.files[0];
@@ -248,6 +249,25 @@
     // Add drag and drop functionality
     const uploadArea = document.querySelector('.upload-area');
     const fileInput = document.getElementById('fileInput');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    let analyzeRequested = false;
+
+    analyzeBtn.addEventListener('click', () => {
+      if (!fileInput.files || fileInput.files.length === 0) {
+        analyzeRequested = true;
+        fileInput.click();
+        return;
+      }
+      uploadForm.submit();
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      previewImage(e);
+      if (analyzeRequested && fileInput.files && fileInput.files.length > 0) {
+        analyzeRequested = false;
+        uploadForm.submit();
+      }
+    });
 
     ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
       uploadArea.addEventListener(eventName, preventDefaults, false);

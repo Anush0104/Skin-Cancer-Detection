@@ -14,25 +14,25 @@ from flask_mail import Mail, Message
 
 # ✅ Initialize Flask App
 app = Flask(__name__)
-app.secret_key = 'skinvision_@123_session'
+app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev-only-change-me")
 CORS(app)
 
 # ✅ Mail Configuration
 app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 587
 app.config['MAIL_USE_TLS'] = True
-app.config['MAIL_USERNAME'] = 'your_email@gmail.com'  # Replace with your email
-app.config['MAIL_PASSWORD'] = 'your_app_password'     # Replace with your app password
+app.config['MAIL_USERNAME'] = os.environ.get("MAIL_USERNAME", "")
+app.config['MAIL_PASSWORD'] = os.environ.get("MAIL_PASSWORD", "")
 mail = Mail(app)
 
 # ✅ MongoDB Setup
-client = MongoClient("mongodb://localhost:27017/")
+client = MongoClient(os.environ.get("MONGODB_URI", "mongodb://localhost:27017/"))
 db = client["SkinVisionDB"]
 users_collection = db["users"]
 reports_collection = db["reports"]
 
 # ✅ Uploads Folder
-UPLOAD_FOLDER = 'uploads'
+UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), 'uploads')
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 # ✅ Load Model
@@ -291,4 +291,8 @@ def get_precautions(cancer_type):
     }.get(cancer_type, "Follow healthy lifestyle")
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", "5000")),
+        debug=os.environ.get("FLASK_DEBUG", "0") == "1",
+    )
