@@ -324,8 +324,9 @@ background: url('/static/images/digital-health-platform-lead.webp') center cente
     <h1>We Provide <span>Medical</span> Services That You Can <span>Trust!</span></h1>
     <p>Skin cancer is the abnormal growth of skin cells, often caused by harmful ultraviolet (UV) radiation from the sun or tanning beds. Early detection and treatment are crucial.</p>
     <div class="buttons">
-      <button class="btn-primary" onclick="window.location.href='{{ url_for('get_appointment') }}'">Get Appointment</button>
-
+<button class="btn-primary" onclick='window.location.href="{{ url_for("get_appointment") }}"'>
+    Get Appointment
+</button>
       {% if not session.get('email') %}
       <a href="{{ url_for('login') }}">
         <button class="btn-secondary" style="margin-left: 10px;">🔒 Login to View Reports</button>
